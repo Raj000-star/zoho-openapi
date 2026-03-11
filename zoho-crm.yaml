@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: Zoho CRM API
+  description: API specification for Zoho CRM integration
+  version: 1.0.0
+
+servers:
+  - url: https://www.zohoapis.com/crm/v2
+    description: Zoho CRM Production API
+
+paths:
+  /Leads:
+    get:
+      summary: Get all leads
+      operationId: getLeads
+      responses:
+        '200':
+          description: Successful response
+      security:
+        - OAuth2: []
+
+    post:
+      summary: Create lead
+      operationId: createLead
+      responses:
+        '201':
+          description: Lead created
+      security:
+        - OAuth2: []
+
+  /Contacts:
+    get:
+      summary: Get all contacts
+      operationId: getContacts
+      responses:
+        '200':
+          description: Successful response
+      security:
+        - OAuth2: []
+
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://accounts.zoho.com/oauth/v2/auth
+          tokenUrl: https://accounts.zoho.com/oauth/v2/token
+          scopes:
+            ZohoCRM.modules.ALL: Full access to CRM modules
